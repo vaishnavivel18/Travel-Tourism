@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telangana Tourism - Home</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+
+  <!-- Navbar -->
+  <header class="site-header bg-white/85 dark:bg-gray-900/85 backdrop-blur-md shadow-md fixed w-full z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center">
+        <img src="logo.jpg" alt="Telangana Tourism Logo" class="h-10 w-10 rounded-full object-cover mr-3 shadow-sm">
+        <span class="text-xl sm:text-2xl font-bold text-purple-800 dark:text-purple-300 font-display">Telangana Tourism</span>
+      </a>
+
+      <nav class="hidden md:flex space-x-7 font-semibold">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="culture.html" class="nav-link">Culture</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="destinations.html?filter=saved" class="wishlist-badge" title="View saved destinations">
+          <span>♥</span>
+          <span data-wishlist-count>0</span>
+        </a>
+        <button id="darkToggle" type="button" class="text-2xl p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle dark mode">🌙</button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden text-2xl px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <nav id="mobileNav" class="mobile-nav md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-6">
+      <div class="flex flex-col py-3 space-y-2 font-semibold">
+        <a href="index.html" class="nav-link py-2">Home</a>
+        <a href="destinations.html" class="nav-link py-2">Destinations</a>
+        <a href="culture.html" class="nav-link py-2">Culture</a>
+        <a href="contact.html" class="nav-link py-2">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Live Slideshow -->
+  <section id="heroShowcase"
+           class="relative min-h-screen flex items-center justify-center text-center text-white transition-all duration-700"
+           style="background: url('bg.jpg') center/cover no-repeat;">
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 px-6 max-w-3xl mx-auto" data-aos="fade-up">
+      <div class="hero-badge mb-5">
+        <span>✨</span>
+        <span id="heroSpotName">Thousand Pillar &amp; Kakatiya Heritage</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-bold mb-6 leading-tight">Welcome to Telangana</h1>
+      <p class="text-lg sm:text-xl mb-8 text-gray-100 max-w-2xl mx-auto">
+        Discover the land of royal Deccan forts, sacred temples, vibrant festivals, and world-famous cuisine.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="destinations.html" class="btn-primary">Explore Destinations →</a>
+        <a href="#tripPlanner" class="btn-outline-light">Plan Your Trip</a>
+      </div>
+      <div class="flex justify-center items-center gap-4 mt-10">
+        <button id="heroPrev" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white text-sm transition" aria-label="Previous slide">‹</button>
+        <div id="heroDots" class="flex justify-center items-center gap-2"></div>
+        <button id="heroNext" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white text-sm transition" aria-label="Next slide">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights / Animated Stats -->
+  <section class="py-16 pattern-bg">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center" data-aos="fade-up">
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-bold text-purple-700 dark:text-purple-400" data-count-to="33">0</div>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">Vibrant Districts</p>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-bold text-amber-600 dark:text-amber-400" data-count-to="800" data-suffix="+">0</div>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">Years of Kakatiya Legacy</p>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400" data-count-to="9">0</div>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">Featured Landmarks</p>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-bold text-purple-700 dark:text-purple-400" data-count-to="100" data-suffix="%">0</div>
+          <p class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">Unforgettable Hospitality</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Preview Cards -->
+  <section class="py-16 container mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-3">Plan Your Journey</h2>
+      <p class="text-gray-600 dark:text-gray-300">Start with iconic heritage sites, colorful folk traditions, or custom trip planning.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <a href="destinations.html" class="card group" data-aos="zoom-in">
+        <div class="card-img-wrap">
+          <img src="charminar.jpg" alt="Iconic Destinations" class="w-full h-56 object-cover">
+          <span class="card-tag">Destinations</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Iconic Monuments &amp; Forts</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm">Filter and save top places from Charminar and Golconda Fort to Nagarjuna Sagar.</p>
+        </div>
+      </a>
+
+      <a href="culture.html" class="card group" data-aos="zoom-in" data-aos-delay="150">
+        <div class="card-img-wrap">
+          <img src="bonalu.jpg" alt="Telangana Culture" class="w-full h-56 object-cover">
+          <span class="card-tag">Culture</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Festivals, Dance &amp; Cuisine</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm">Celebrate Bathukamma, Bonalu folk arts, and authentic Hyderabadi Biryani.</p>
+        </div>
+      </a>
+
+      <a href="contact.html" class="card group" data-aos="zoom-in" data-aos-delay="300">
+        <div class="card-img-wrap">
+          <img src="palace.jpg" alt="Plan Your Trip" class="w-full h-56 object-cover">
+          <span class="card-tag">Travel Help</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Custom Itinerary Inquiry</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm">Have questions about seasons, routes, or heritage tours? Reach out anytime.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive Trip Planner & Budget Estimator -->
+  <section id="tripPlanner" class="py-16 pattern-bg">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10" data-aos="fade-up">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3">Interactive Trip Planner</h2>
+        <p class="text-gray-600 dark:text-gray-300">Customize your days, travelers, and preferred landmarks for an instant cost estimate and sample itinerary.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 p-6 sm:p-8" data-aos="fade-up">
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <label for="plannerDays">Trip Duration</label>
+              <span id="plannerDaysVal" class="text-purple-700 dark:text-purple-400">3 Days</span>
+            </div>
+            <input id="plannerDays" type="range" min="1" max="7" value="3" class="planner-range w-full">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <label for="plannerTravelers">Travelers</label>
+              <span id="plannerTravelersVal" class="text-purple-700 dark:text-purple-400">2 Guests</span>
+            </div>
+            <input id="plannerTravelers" type="range" min="1" max="10" value="2" class="planner-range w-full">
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold mb-2">Travel Style</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="filter-pill" data-trip-style="budget">Budget</button>
+              <button type="button" class="filter-pill active" data-trip-style="standard">Standard</button>
+              <button type="button" class="filter-pill" data-trip-style="luxury">Luxury</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-semibold">Select Landmarks</p>
+              <button id="loadSavedToPlanner" type="button" class="text-xs font-semibold text-purple-700 dark:text-purple-400 hover:underline">Load Saved ♥</button>
+            </div>
+            <div id="plannerChips" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-6 flex flex-col justify-between border border-gray-200 dark:border-gray-700">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-bold text-gray-500 dark:text-gray-400">Estimated Total Budget</span>
+            <div id="plannerCost" class="text-4xl font-bold text-purple-700 dark:text-purple-300 mt-1 mb-5">₹27,000</div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">Suggested Itinerary</h3>
+            <ul id="plannerItinerary" class="space-y-2.5 text-sm text-gray-700 dark:text-gray-200 mb-6"></ul>
+          </div>
+          <a id="plannerBookLink" href="contact.html" class="btn-primary w-full">Send Itinerary Inquiry →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-purple-900 text-white py-10 mt-8 dark:bg-purple-950">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-semibold">&copy; 2025 Telangana Tourism. All Rights Reserved.</p>
+        <p class="text-sm text-purple-200 mt-1">Explore Heritage, Spirituality &amp; Deccan Culture</p>
+      </div>
+      <form id="newsletterForm" class="flex w-full md:w-auto max-w-sm gap-2">
+        <input type="email" required placeholder="Email for festival & travel alerts"
+               class="flex-1 px-4 py-2 rounded-lg text-gray-900 text-sm focus:outline-none">
+        <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-gray-900 font-semibold text-sm transition">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script src="script.js"></script>
+</body>
+</html>

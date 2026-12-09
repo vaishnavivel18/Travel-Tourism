@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telangana Tourism - Destinations</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+
+  <!-- Navbar -->
+  <header class="site-header bg-white/85 dark:bg-gray-900/85 backdrop-blur-md shadow-md fixed w-full z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center">
+        <img src="logo.jpg" alt="Telangana Tourism Logo" class="h-10 w-10 rounded-full object-cover mr-3 shadow-sm">
+        <span class="text-xl sm:text-2xl font-bold text-purple-800 dark:text-purple-300 font-display">Telangana Tourism</span>
+      </a>
+
+      <nav class="hidden md:flex space-x-7 font-semibold">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="culture.html" class="nav-link">Culture</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="destinations.html?filter=saved" class="wishlist-badge" title="View saved destinations">
+          <span>♥</span>
+          <span data-wishlist-count>0</span>
+        </a>
+        <button id="darkToggle" type="button" class="text-2xl p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle dark mode">🌙</button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden text-2xl px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-6">
+      <div class="flex flex-col py-3 space-y-2 font-semibold">
+        <a href="index.html" class="nav-link py-2">Home</a>
+        <a href="destinations.html" class="nav-link py-2">Destinations</a>
+        <a href="culture.html" class="nav-link py-2">Culture</a>
+        <a href="contact.html" class="nav-link py-2">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-96 flex items-center justify-center text-center text-white"
+           style="background: url('golkonda.jpg') center/cover no-repeat;">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 px-6 pt-12" data-aos="fade-up">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-4">Explore Telangana</h1>
+      <p class="text-lg text-gray-100">From ancient forts to sacred temples, discover Telangana’s finest landmarks</p>
+    </div>
+  </section>
+
+  <!-- Search & Filter Controls -->
+  <section class="pt-12 pb-4 container mx-auto px-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-gray-900 p-5 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="heritage">Heritage</button>
+        <button type="button" class="filter-pill" data-filter="temples">Temples</button>
+        <button type="button" class="filter-pill" data-filter="leisure">Nature &amp; Leisure</button>
+        <button type="button" class="filter-pill" data-filter="saved">♥ Saved</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+        <div class="relative flex-1 lg:w-64">
+          <input id="destSearch" type="search" placeholder="Search destinations..."
+                 class="search-input w-full pl-4 pr-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-sm">
+        </div>
+        <select id="destSort" aria-label="Sort destinations"
+                class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-sm font-medium">
+          <option value="featured">Sort: Featured</option>
+          <option value="rating">Sort: Top Rated</option>
+          <option value="az">Sort: A – Z</option>
+        </select>
+        <button id="surpriseBtn" type="button" class="filter-pill" title="Pick a random destination">🎲 Surprise Me</button>
+      </div>
+    </div>
+
+    <p id="destCount" class="text-sm text-gray-500 dark:text-gray-400 mt-4 font-medium"></p>
+  </section>
+
+  <!-- Destinations Grid -->
+  <section class="pb-16 pt-4 container mx-auto px-6">
+    <div id="destinationsGrid" class="grid md:grid-cols-3 gap-8">
+
+      <!-- Charminar -->
+      <article class="card cursor-pointer" data-modal-card data-id="charminar" data-category="heritage" data-rating="4.9"
+               data-meta="Location: Old City, Hyderabad • Best time: Oct – Mar"
+               data-details="Built in 1591 by Muhammad Quli Qutb Shah, Charminar stands as Hyderabad's defining monument surrounded by bustling Laad Bazaar and historic mosques."
+               data-aos="zoom-in">
+        <div class="card-img-wrap">
+          <img src="charminar.jpg" alt="Charminar" class="w-full h-52 object-cover">
+          <span class="card-tag">Heritage</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Charminar</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">The heart of Hyderabad and Telangana’s most iconic landmark.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Golconda Fort -->
+      <article class="card cursor-pointer" data-modal-card data-id="golconda" data-category="heritage" data-rating="4.8"
+               data-meta="Location: Hyderabad • Best time: Evening Light & Sound Show"
+               data-details="A medieval citadel famous for ingenious acoustic architecture, grand gateways, and panoramic views over Hyderabad."
+               data-aos="zoom-in" data-aos-delay="100">
+        <div class="card-img-wrap">
+          <img src="golkonda.jpg" alt="Golconda Fort" class="w-full h-52 object-cover">
+          <span class="card-tag">Heritage</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Golconda Fort</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">Experience the fort famous for its acoustics and rich history.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Ramoji Film City -->
+      <article class="card cursor-pointer" data-modal-card data-id="ramoji" data-category="leisure" data-rating="4.7"
+               data-meta="Location: Abdullapurmet, Hyderabad • Full-day attraction"
+               data-details="Recognized among the world's largest integrated film studio complexes, featuring live stunt shows, theme gardens, and movie sets."
+               data-aos="zoom-in" data-aos-delay="200">
+        <div class="card-img-wrap">
+          <img src="ramoji.jpg" alt="Ramoji Film City" class="w-full h-52 object-cover">
+          <span class="card-tag">Leisure</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Ramoji Film City</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">A world of entertainment and cinema magic, perfect for families.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Warangal Fort -->
+      <article class="card cursor-pointer" data-modal-card data-id="warangal" data-category="heritage" data-rating="4.8"
+               data-meta="Location: Warangal • Kakatiya Dynasty Monument"
+               data-details="Once the capital of the Kakatiya kingdom, renowned for its four monumental Kakatiya Kala Thoranam stone arches and intricate sculptures."
+               data-aos="zoom-in">
+        <div class="card-img-wrap">
+          <img src="warangal-fort.jpg" alt="Warangal Fort" class="w-full h-52 object-cover">
+          <span class="card-tag">Heritage</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Warangal Fort</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">Step into the glorious Kakatiya dynasty at this historic fort.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Yadagirigutta Temple -->
+      <article class="card cursor-pointer" data-modal-card data-id="yadagirigutta" data-category="temples" data-rating="4.9"
+               data-meta="Location: Yadadri Bhuvanagiri • Sacred Hilltop Shrine"
+               data-details="A revered hilltop temple dedicated to Sri Lakshmi Narasimha Swamy, redesigned in majestic black granite Dravidian architecture."
+               data-aos="zoom-in" data-aos-delay="100">
+        <div class="card-img-wrap">
+          <img src="yadagirigutta.jpg" alt="Yadagirigutta Temple" class="w-full h-52 object-cover">
+          <span class="card-tag">Temples</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Yadagirigutta Temple</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">A sacred pilgrimage site dedicated to Lord Narasimha.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Swarnagiri Temple -->
+      <article class="card cursor-pointer" data-modal-card data-id="swarnagiri" data-category="temples" data-rating="4.8"
+               data-meta="Location: Bhongir • Spiritual Landmark"
+               data-details="Known for its serene hilltop ambiance, grand gopurams, and spiritual architecture near Bhongir."
+               data-aos="zoom-in" data-aos-delay="200">
+        <div class="card-img-wrap">
+          <img src="swarnagiri.jpg" alt="Swarnagiri Temple" class="w-full h-52 object-cover">
+          <span class="card-tag">Temples</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Swarnagiri Temple</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">A majestic temple complex dedicated to Lord Lakshmi Narasimha Swamy.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Nagarjuna Sagar -->
+      <article class="card cursor-pointer" data-modal-card data-id="sagar" data-category="leisure" data-rating="4.6"
+               data-meta="Location: Nalgonda District • Best time: Monsoon & Winter"
+               data-details="Famous for its massive masonry dam across the Krishna River, nearby Ethipothala Falls, and the Buddhist island museum at Nagarjunakonda."
+               data-aos="zoom-in">
+        <div class="card-img-wrap">
+          <img src="sagar.jpg" alt="Nagarjuna Sagar" class="w-full h-52 object-cover">
+          <span class="card-tag">Nature</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Nagarjuna Sagar</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">One of the world’s largest dams surrounded by serene landscapes.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Falaknuma Palace -->
+      <article class="card cursor-pointer" data-modal-card data-id="falaknuma" data-category="heritage" data-rating="4.9"
+               data-meta="Location: Falaknuma, Hyderabad • Royal Heritage"
+               data-details="Perched 2,000 feet above Hyderabad, this 19th-century palace blends Italian and Tudor architecture with royal Nizam grandeur."
+               data-aos="zoom-in" data-aos-delay="100">
+        <div class="card-img-wrap">
+          <img src="palace.jpg" alt="Falaknuma Palace" class="w-full h-52 object-cover">
+          <span class="card-tag">Heritage</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Falaknuma Palace</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">A luxurious palace hotel offering a glimpse into Hyderabad's royal heritage.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+      <!-- Shri Puri Jagannath Temple -->
+      <article class="card cursor-pointer" data-modal-card data-id="puri" data-category="temples" data-rating="4.7"
+               data-meta="Location: Banjara Hills, Hyderabad • Sandstone Temple"
+               data-details="Built in Kalinga architectural style with red sandstone, hosting vibrant annual Rath Yatra celebrations in Hyderabad."
+               data-aos="zoom-in" data-aos-delay="200">
+        <div class="card-img-wrap">
+          <img src="puri.jpg" alt="Shri Puri Jagannath Temple" class="w-full h-52 object-cover">
+          <span class="card-tag">Temples</span>
+          <button type="button" class="card-fav-btn">♡</button>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Shri Puri Jagannath Temple</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">A famous Hindu temple dedicated to Lord Jagannath.</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-400">Click for details →</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div id="noResults" class="hidden text-center py-16">
+      <p class="text-xl font-semibold mb-2">No matching destinations found</p>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Try clearing your search or switching back to "All".</p>
+      <button id="resetDestFilters" type="button" class="btn-primary">Reset Filters</button>
+    </div>
+  </section>
+
+  <!-- Destination Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="relative">
+        <img id="modalImg" src="" alt="" class="w-full h-64 object-cover">
+        <span id="modalBadge" class="card-tag"></span>
+        <button id="modalClose" type="button"
+                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white text-lg flex items-center justify-center hover:bg-black/80 transition"
+                aria-label="Close modal">✕</button>
+      </div>
+      <div class="p-6">
+        <h2 id="modalTitle" class="text-2xl font-bold mb-2"></h2>
+        <p id="modalMeta" class="text-xs font-semibold uppercase tracking-wider text-purple-700 dark:text-purple-400 mb-3"></p>
+        <p id="modalDesc" class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6"></p>
+        <div class="flex justify-end gap-3">
+          <a id="modalCta" href="contact.html" class="btn-primary">Plan a Visit →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-purple-900 text-white text-center py-8 mt-8 dark:bg-purple-950">
+    <p class="font-semibold">&copy; 2025 Telangana Tourism. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Shared JS -->
+  <script src="script.js"></script>
+</body>
+</html>

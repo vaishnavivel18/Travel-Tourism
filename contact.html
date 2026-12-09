@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telangana Tourism | Contact</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+
+  <!-- Navbar -->
+  <header class="site-header bg-white/85 dark:bg-gray-900/85 backdrop-blur-md shadow-md fixed w-full z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center">
+        <img src="logo.jpg" alt="Telangana Tourism Logo" class="h-10 w-10 rounded-full object-cover mr-3 shadow-sm">
+        <span class="text-xl sm:text-2xl font-bold text-purple-800 dark:text-purple-300 font-display">Telangana Tourism</span>
+      </a>
+
+      <nav class="hidden md:flex space-x-7 font-semibold">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="culture.html" class="nav-link">Culture</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="destinations.html?filter=saved" class="wishlist-badge" title="View saved destinations">
+          <span>♥</span>
+          <span data-wishlist-count>0</span>
+        </a>
+        <button id="darkToggle" type="button" class="text-2xl p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle dark mode">🌙</button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden text-2xl px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-6">
+      <div class="flex flex-col py-3 space-y-2 font-semibold">
+        <a href="index.html" class="nav-link py-2">Home</a>
+        <a href="destinations.html" class="nav-link py-2">Destinations</a>
+        <a href="culture.html" class="nav-link py-2">Culture</a>
+        <a href="contact.html" class="nav-link py-2">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="pt-32 pb-16 container mx-auto px-6">
+    <div class="text-center max-w-xl mx-auto mb-10" data-aos="fade-up">
+      <h1 class="text-4xl font-bold text-purple-800 dark:text-purple-300 mb-3">Contact Us</h1>
+      <p class="text-gray-600 dark:text-gray-300">Send us a message to plan your Telangana itinerary, group tours, or heritage walks.</p>
+    </div>
+
+    <div id="contactSuccess" class="hidden max-w-xl mx-auto mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-sm font-medium">
+      Thanks, <span id="successName" class="font-bold">Traveler</span>! Your message has been received and our team will get back to you soon.
+    </div>
+
+    <form id="contactForm" novalidate class="max-w-xl mx-auto bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800" data-aos="fade-up">
+      <div class="mb-4">
+        <label for="contactName" class="block mb-2 font-semibold text-sm">Name</label>
+        <input id="contactName" type="text" placeholder="Your full name"
+               class="form-field w-full p-3 border border-gray-300 rounded-xl dark:bg-gray-800 dark:border-gray-700">
+        <p id="errName" class="hidden text-xs text-red-500 mt-1"></p>
+      </div>
+
+      <div class="mb-4">
+        <label for="contactEmail" class="block mb-2 font-semibold text-sm">Email</label>
+        <input id="contactEmail" type="email" placeholder="you@example.com"
+               class="form-field w-full p-3 border border-gray-300 rounded-xl dark:bg-gray-800 dark:border-gray-700">
+        <p id="errEmail" class="hidden text-xs text-red-500 mt-1"></p>
+      </div>
+
+      <div class="mb-4">
+        <label for="contactInterest" class="block mb-2 font-semibold text-sm">Destination / Interest (Optional)</label>
+        <input id="contactInterest" type="text" placeholder="e.g., Charminar & Golconda Fort"
+               class="form-field w-full p-3 border border-gray-300 rounded-xl dark:bg-gray-800 dark:border-gray-700">
+      </div>
+
+      <div class="mb-5">
+        <div class="flex justify-between items-center mb-2">
+          <label for="contactMessage" class="font-semibold text-sm">Message</label>
+          <span id="messageCharCount" class="text-xs text-gray-400">0 / 500</span>
+        </div>
+        <textarea id="contactMessage" rows="4" maxlength="500" placeholder="Tell us about your travel dates or questions..."
+                  class="form-field w-full p-3 border border-gray-300 rounded-xl dark:bg-gray-800 dark:border-gray-700"></textarea>
+        <p id="errMessage" class="hidden text-xs text-red-500 mt-1"></p>
+      </div>
+
+      <button type="submit" class="btn-primary w-full">Send Message</button>
+    </form>
+
+    <!-- Quick Contact Copy Cards -->
+    <div class="max-w-xl mx-auto grid sm:grid-cols-2 gap-4 mt-8" data-aos="fade-up">
+      <div class="stat-card flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold">Tourism Email</p>
+          <p class="text-sm font-semibold">info@telanganatourism.example</p>
+        </div>
+        <button type="button" data-copy="info@telanganatourism.example" class="filter-pill text-xs">Copy</button>
+      </div>
+      <div class="stat-card flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold">Traveler Helpline</p>
+          <p class="text-sm font-semibold">+91-40-2345-0000</p>
+        </div>
+        <button type="button" data-copy="+91-40-2345-0000" class="filter-pill text-xs">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-purple-900 dark:bg-purple-950 text-white py-8 mt-16 text-center">
+    <p class="font-semibold">&copy; 2025 Telangana Tourism | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Tourism - God's Own Country</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kerala-green': '#0a5f38',
+                        'kerala-gold': '#ffd700',
+                        'kerala-sand': '#f8d568',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(10, 95, 56, 0.7), rgba(10, 95, 56, 0.7)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f6f92d41-a220-41a9-b775-b47505284119.png') no-repeat center center/cover;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+        }
+        
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 1rem;
+        }
+        
+        .section-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%230a5f38' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 60vh;
+            }
+            
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            
+            .mobile-menu.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d9677a55-8571-47f4-9ccc-37dfcbc4ecc5.png" alt="Kerala Tourism Logo featuring a traditional Kerala boat and palm trees" class="h-10 mr-2">
+                <span class="text-2xl font-bold text-kerala-green">Kerala Tourism</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-kerala-green hover:text-kerala-gold font-medium">Home</a>
+                <a href="#destinations" class="text-gray-700 hover:text-kerala-gold font-medium">Destinations</a>
+                <a href="#experiences" class="text-gray-700 hover:text-kerala-gold font-medium">Experiences</a>
+                <a href="#culture" class="text-gray-700 hover:text-kerala-gold font-medium">Culture</a>
+                <a href="#contact" class="text-gray-700 hover:text-kerala-gold font-medium">Contact</a>
+            </nav>
+            
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-kerala-green focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white absolute w-full shadow-lg py-4 px-6">
+            <a href="#" class="block py-2 text-kerala-green font-medium">Home</a>
+            <a href="#destinations" class="block py-2 text-gray-700 font-medium">Destinations</a>
+            <a href="#experiences" class="block py-2 text-gray-700 font-medium">Experiences</a>
+            <a href="#culture" class="block py-2 text-gray-700 font-medium">Culture</a>
+            <a href="#contact" class="block py-2 text-gray-700 font-medium">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-20">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome to God's Own Country</h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-2xl">Discover the enchanting beauty of Kerala's backwaters, beaches, and lush green landscapes</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <button class="bg-kerala-gold text-kerala-green px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition duration-300">Explore Destinations</button>
+            <button class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-kerala-green transition duration-300">Plan Your Trip</button>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-16 bg-white section-pattern">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-kerala-green mb-4">Experience Kerala</h2>
+                <p class="text-gray-700">Nestled in the southwestern coast of India, Kerala is a land of serene backwaters, lush hill stations, and pristine beaches. With its rich cultural heritage and diverse natural beauty, Kerala offers an unforgettable experience for every traveler.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="text-kerala-green text-4xl mb-4">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Backwaters</h3>
+                    <p class="text-gray-700">Glide through tranquil backwaters on traditional houseboats and witness rural life along the canals.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="text-kerala-green text-4xl mb-4">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Hill Stations</h3>
+                    <p class="text-gray-700">Explore the misty hills of Munnar and Wayanad, home to tea plantations and exotic wildlife.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover fade-in">
+                    <div class="text-kerala-green text-4xl mb-4">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Beaches</h3>
+                    <p class="text-gray-700">Relax on pristine beaches along the Arabian Sea coastline and enjoy spectacular sunsets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations Carousel -->
+    <section id="destinations" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-kerala-green mb-12">Featured Destinations</h2>
+            
+            <div class="carousel relative rounded-xl overflow-hidden shadow-xl max-w-4xl mx-auto">
+                <div class="carousel-inner">
+                    <div class="carousel-item">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4bbb4f00-9f29-4a3b-aa89-2dba5a1e1bdc.png" alt="Munnar hill station with vast tea plantations and misty mountains" class="w-full">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white p-6">
+                                <h3 class="text-2xl font-bold">Munnar</h3>
+                                <p>Rolling hills of tea plantations and misty landscapes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f5dfe376-a383-4f15-b765-ad0f82182a3c.png" alt="Alleppey backwaters with traditional houseboats and coconut palms" class="w-full">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white p-6">
+                                <h3 class="text-2xl font-bold">Alleppey</h3>
+                                <p>Venice of the East with serene backwaters and houseboats</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b0c3a152-ce26-44a5-a3b3-555689007a65.png" alt="Kochi historic port with Chinese fishing nets and colonial architecture" class="w-full">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white p-6">
+                                <h3 class="text-2xl font-bold">Kochi</h3>
+                                <p>Historic port city with cultural diversity and colonial heritage</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-controls">
+                    <button class="carousel-prev bg-white rounded-full p-2 shadow-md text-kerala-green hover:bg-kerala-green hover:text-white">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-next bg-white rounded-full p-2 shadow-md text-kerala-green hover:bg-kerala-green hover:text-white">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex justify-center mt-8">
+                <button class="bg-kerala-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-800 transition duration-300">View All Destinations</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences -->
+    <section id="experiences" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-kerala-green mb-12">Unique Experiences</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="rounded-lg overflow-hidden shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aec6af77-f2a6-497d-8dd8-6332ea1a8b44.png" alt="Traditional Kerala houseboat on peaceful backwaters" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-kerala-green mb-2">Houseboat Stay</h3>
+                        <p class="text-gray-700">Spend a night on a traditional Kettuvallam houseboat in Alleppey</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eb209b0b-8eca-41b4-81ae-4f360c7def5e.png" alt="Ayurvedic massage and treatment in tranquil setting" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-kerala-green mb-2">Ayurvedic rejuvenation</h3>
+                        <p class="text-gray-700">Experience traditional Ayurvedic treatments and therapies</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c9e3c52e-0798-489d-b315-5a423b319f71.png" alt="Theyyam ritual performer with vibrant costume and makeup" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-kerala-green mb-2">Theyyam Performances</h3>
+                        <p class="text-gray-700">Witness the vibrant ritual dance form of Northern Kerala</p>
+                    </div>
+                </div>
+                
+                <div class="rounded-lg overflow-hidden shadow-lg card-hover">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8951567e-774b-488b-8a4b-0e98cfe80a37.png" alt="Spice plantation tour showing various spices grown in Kerala" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-kerala-green mb-2">Spice Garden Tour</h3>
+                        <p class="text-gray-700">Explore aromatic spice plantations in the Western Ghats</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section id="culture" class="py-16 bg-kerala-green text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Rich Culture & Heritage</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">A Tapestry of Traditions</h3>
+                    <p class="mb-6">Kerala's culture is a blend of indigenous Dravidian, Aryan, Arab, and European influences, resulting in a unique composite culture. From vibrant festivals to classical art forms, Kerala offers a rich cultural experience.</p>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-kerala-gold mr-2"><i class="fas fa-check-circle"></i></span>
+                            <span>Kathakali - The elaborate classical dance drama</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-kerala-gold mr-2"><i class="fas fa-check-circle"></i></span>
+                            <span>Onam - The harvest festival celebrated with grandeur</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-kerala-gold mr-2"><i class="fas fa-check-circle"></i></span>
+                            <span>Kerala cuisine - A flavorful blend of spices and coconut</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-kerala-gold mr-2"><i class="fas fa-check-circle"></i></span>
+                            <span>Traditional architecture - Featuring nalukettu houses and temples</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/00597102-9992-4ff0-b990-0f3d01b7afc0.png" alt="Kathakali performer with elaborate makeup and costume" class="rounded-lg shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/923e402b-1cc8-49a2-bc8b-8eb7df8fc29a.png" alt="Vibrant Onam sadya feast with banana leaf and variety of dishes" class="rounded-lg shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f7a47499-c33f-4e25-8c39-7a4aaa099aa2.png" alt="Traditional Kerala temple architecture with intricate wood carvings" class="rounded-lg shadow-lg">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/000c4e08-4e6a-4be0-b5fe-22215e292363.png" alt="Colorful Kerala festival procession with decorated elephants" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-kerala-sand">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-kerala-green mb-6">Ready to Explore Kerala?</h2>
+            <p class="text-xl text-gray-800 max-w-2xl mx-auto mb-8">Plan your perfect trip to God's Own Country with our curated travel packages and expert guides.</p>
+            <button class="bg-kerala-green text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-green-800 transition duration-300">Get Your Travel Plan</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Kerala Tourism</h3>
+                    <p>Discover the unparalleled beauty and cultural richness of God's Own Country.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-kerala-gold">Home</a></li>
+                        <li><a href="#destinations" class="hover:text-kerala-gold">Destinations</a></li>
+                        <li><a href="#experiences" class="hover:text-kerala-gold">Experiences</a></li>
+                        <li><a href="#culture" class="hover:text-kerala-gold">Culture</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Info</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <span class="mr-2"><i class="fas fa-map-marker-alt"></i></span>
+                            <span>Tourism Directorate, Thiruvananthapuram, Kerala</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2"><i class="fas fa-phone"></i></span>
+                            <span>+91 471 2321132</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2"><i class="fas fa-envelope"></i></span>
+                            <span>info@keralatourism.org</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl hover:text-kerala-gold"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl hover:text-kerala-gold"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl hover:text-kerala-gold"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-2xl hover:text-kerala-gold"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center">
+                <p>© 2023 Kerala Tourism. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        });
+        
+        // Carousel functionality
+        const carousel = document.querySelector('.carousel-inner');
+        const items = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        let currentIndex = 0;
+        
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+        
+        nextBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex + 1) % items.length;
+            updateCarousel();
+        });
+        
+        prevBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex - 1 + items.length) % items.length;
+            updateCarousel();
+        });
+        
+        // Auto advance carousel
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % items.length;
+            updateCarousel();
+        }, 5000);
+        
+        // Fade-in animation on scroll
+        function checkFade() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
+                
+                if (isVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkFade);
+        window.addEventListener('load', checkFade);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
